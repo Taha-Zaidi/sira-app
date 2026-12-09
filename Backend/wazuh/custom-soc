@@ -1,0 +1,8 @@
+#!/bin/sh
+WPYTHON_BIN="framework/python/bin/python3"
+if [ -x "/var/ossec/framework/python/bin/python3" ]; then
+    WPYTHON_BIN="/var/ossec/framework/python/bin/python3"
+elif command -v python3 >/dev/null 2>&1; then
+    WPYTHON_BIN="$(command -v python3)"
+fi
+exec "$WPYTHON_BIN" /var/ossec/integrations/custom-soc.py "$@"

@@ -1,0 +1,27 @@
+{
+  "name": "soc",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "Taha Zaidi",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon -r dotenv/config --experimental-json-modules src/index.js"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "docx": "^9.16.2",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.9.1",
+    "mongoose-aggregate-paginate-v2": "^1.1.5",
+    "pdf-lib": "^1.17.1"
+  }
+}
