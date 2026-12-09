@@ -200,21 +200,24 @@ async function renderPdf(doc) {
       x += fonts.bold.widthOfTextAtSize(ch, 20) + 3;
     }
     text(BRAND.unit, tx, top - 30, { size: 9, color: C.muted });
-    text(doc.title, right, top - 14, { f: fonts.bold, size: 15, align: "right" });
-
     // Letterhead ki right column "Security Operations Center" ke baad shuru hoti hai
     const leftEnd = tx + fonts.regular.widthOfTextAtSize(BRAND.unit, 9) + 14;
     const metaWidth = right - leftEnd;
-    const rest = [`Generated ${doc.generated}`, doc.preparedBy && `Prepared by ${doc.preparedBy}`].filter(Boolean);
-    rest.forEach((m, i) => text(trim(fonts.regular, 8.5, m, metaWidth), right, top - 27 - i * 11, { size: 8.5, color: C.muted, align: "right" }));
+    text(trim(fonts.bold, 15, doc.title, metaWidth), right, top - 14, { f: fonts.bold, size: 15, align: "right" });
 
     // Lamba subtitle (client, engagement, reference) right column mein nahi samata:
     // usay rule ke neeche poori chaurai par ek line mein likh dete hain.
+    // Chhota ho to title ke *neeche* pehli meta line banta hai (title ke upar nahi chadhta).
     const subtitle = doc.subtitle ? oneLine(doc.subtitle) : "";
     const stacked = subtitle && fonts.regular.widthOfTextAtSize(subtitle, 8.5) > metaWidth;
-    if (subtitle && !stacked) text(subtitle, right, top - 27 + 11, { size: 8.5, color: C.muted, align: "right" });
+    const rest = [
+      subtitle && !stacked && subtitle,
+      `Generated ${doc.generated}`,
+      doc.preparedBy && `Prepared by ${doc.preparedBy}`,
+    ].filter(Boolean);
+    rest.forEach((m, i) => text(trim(fonts.regular, 8.5, m, metaWidth), right, top - 27 - i * 11, { size: 8.5, color: C.muted, align: "right" }));
 
-    let lineY = Math.min(top - 50, top - 27 - rest.length * 11 - 2);
+    let lineY = Math.min(top - 50, top - 27 - (rest.length - 1) * 11 - 10);
     page.drawRectangle({ x: MARGIN, y: lineY, width: CONTENT_W, height: 2, color: C.brand });
     if (stacked) {
       let shown = subtitle;

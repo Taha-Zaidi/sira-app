@@ -7,6 +7,7 @@ import { useAuth } from './context/AuthContext'
 import { AUDIT_VIEW_ROLES, defaultRouteFor, LEAD_ROLES, SOC_STAFF_ROLES } from './constant/roles'
 
 // Har page alag chunk: pehli load halki, baqi zaroorat par
+const Landing = lazy(() => import('./pages/Landing'))
 const Login = lazy(() => import('./pages/Login'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const Cases = lazy(() => import('./pages/Cases'))
@@ -41,7 +42,8 @@ export default function App() {
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={<HomeRedirect />} />
+        {/* Public landing page (website); console /login ke baad */}
+        <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
 
         <Route element={<ProtectedRoute />}>

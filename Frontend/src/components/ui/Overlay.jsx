@@ -7,6 +7,14 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:n
 
 // Esc se band, focus andar qaid, body scroll lock, band hone par focus wapas
 function useOverlay(open, onClose, panelRef) {
+  // onClose aksar har render par naya function hota hai (inline arrow). Agar effect us par
+  // depend kare to har keystroke par effect dobara chalta hai aur focus pehli field par
+  // kood jata hai. Isliye latest onClose ref mein rakhte hain aur effect sirf `open` par chalta hai.
+  const onCloseRef = useRef(onClose)
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
+
   useEffect(() => {
     if (!open) return undefined
     const previous = document.activeElement
@@ -14,14 +22,18 @@ function useOverlay(open, onClose, panelRef) {
     document.body.style.overflow = 'hidden'
 
     const t = setTimeout(() => {
-      const first = panelRef.current?.querySelector('[data-autofocus]') || panelRef.current?.querySelector(FOCUSABLE)
-      ;(first || panelRef.current)?.focus()
+      const panel = panelRef.current
+      if (!panel) return
+      // User pehle hi panel ke andar kisi field par ho to focus mat chheeno
+      if (panel !== document.activeElement && panel.contains(document.activeElement)) return
+      const first = panel.querySelector('[data-autofocus]') || panel.querySelector(FOCUSABLE)
+      ;(first || panel).focus()
     }, 30)
 
     const onKey = (e) => {
       if (e.key === 'Escape') {
         e.stopPropagation()
-        onClose()
+        onCloseRef.current?.()
       }
       if (e.key === 'Tab' && panelRef.current) {
         const nodes = [...panelRef.current.querySelectorAll(FOCUSABLE)]
@@ -44,7 +56,7 @@ function useOverlay(open, onClose, panelRef) {
       document.body.style.overflow = overflow
       previous?.focus?.()
     }
-  }, [open, onClose, panelRef])
+  }, [open, panelRef])
 }
 
 function Header({ id, title, description, onClose }) {

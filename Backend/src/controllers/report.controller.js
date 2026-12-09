@@ -8,12 +8,13 @@ import { exportFormatOf, sendExport } from "../utiles/reportDocument.js";
 import {
   CLASSIFICATIONS,
   CLIENT_EXPORT_FORMATS,
+  MAX_REPORT_CASES,
   clientReportExport,
   reportDraft,
   validateClientReport,
 } from "../utiles/clientReport.js";
 
-const MAX_CASES = 100;
+const MAX_CASES = MAX_REPORT_CASES;
 
 const ticketShape = "ticketCode title description stage category severity priority status source assignedTo alertCount sourceIps createdAt updatedAt analysisSummary remediation implementedRemediation";
 

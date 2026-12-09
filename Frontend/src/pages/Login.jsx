@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { HiOutlineEye, HiOutlineEyeSlash, HiOutlineLockClosed, HiOutlineEnvelope } from 'react-icons/hi2'
 import { useAuth } from '../context/AuthContext'
 import { defaultRouteFor, hasRole, SOC_STAFF_ROLES } from '../constant/roles'
@@ -90,7 +90,9 @@ export default function Login() {
       <main className="relative w-full max-w-[380px]">
         <div className="rounded-2xl border border-line bg-panel/90 p-7 shadow-pop backdrop-blur sm:p-8">
           <div className="mb-7 flex flex-col items-center text-center">
-            <Logo className="text-[22px]" />
+            <Link to="/" aria-label="SIRA home">
+              <Logo className="text-[22px]" />
+            </Link>
             <h1 className="mt-5 text-[19px] font-semibold">Sign in to the SOC console</h1>
             <p className="mt-1 text-[13px] text-ink-muted">Use the account your SOC lead created for you.</p>
           </div>
